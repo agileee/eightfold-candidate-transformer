@@ -1,0 +1,19 @@
+{
+    "full_name": "John A. Smith",
+    "emails": [
+        "john.smith@gmail.com"
+    ],
+    "phones": [
+        "+919876543210"
+    ],
+    "location": "Bengaluru",
+    "skills": [
+        "Docker",
+        "FastAPI",
+        "Git",
+        "Python",
+        "SQL"
+    ],
+    "experience": null,
+    "education": null
+}
