@@ -1,0 +1,16 @@
+{
+    "selected_fields": [
+        "full_name",
+        "emails",
+        "phones",
+        "location",
+        "skills",
+        "experience",
+        "education"
+    ],
+    "normalize_phone": true,
+    "normalize_email": true,
+    "include_confidence": true,
+    "include_provenance": true,
+    "on_missing": null
+}
