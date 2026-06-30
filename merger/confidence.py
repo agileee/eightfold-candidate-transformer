@@ -3,12 +3,14 @@ def calculate_confidence(csv_candidate, resume_candidate):
 
     csv_name = csv_candidate.get("full_name", "").lower()
     resume_name = resume_candidate.get("full_name", "").lower()
-    if csv_name:
-        csv_words = set(csv_name.split())
-        resume_words = set(resume_name.split())
-        overlap = csv_words & resume_words
-        if overlap:
-            score += 0.2
+    csv_words = set(csv_name.split())
+    resume_words = set(resume_name.split())
+
+    if csv_words and resume_words:
+        overlap = len(csv_words & resume_words)
+        total = len(csv_words | resume_words)
+
+        score += 0.2 * (overlap / total)
             
     if (
         csv_candidate.get("email")

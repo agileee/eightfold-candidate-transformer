@@ -57,20 +57,29 @@ def merge_candidates(csv_candidate, resume_candidate, config):
     # Provenance
     # --------------------------
     provenance = {}
-    provenance["full_name"] = ("resume"
-        if resume_candidate.get("full_name")
-        else "csv"
-    )
+
+    if csv_name and resume_name:
+        if len(resume_name) > len(csv_name):
+            provenance["full_name"] = "resume"
+        else:
+            provenance["full_name"] = "csv"
+    elif csv_name:
+        provenance["full_name"] = "csv"
+    elif resume_name:
+        provenance["full_name"] = "resume"
+
     provenance["emails"] = []
     if csv_candidate.get("email"):
         provenance["emails"].append("csv")
     if resume_candidate.get("email"):
         provenance["emails"].append("resume")
+
     provenance["phones"] = []
     if csv_candidate.get("phone"):
         provenance["phones"].append("csv")
     if resume_candidate.get("phone"):
         provenance["phones"].append("resume")
+
     skill_sources = {}
     csv_skills = csv_candidate.get("skills", [])
     if isinstance(csv_skills, str):
@@ -83,6 +92,7 @@ def merge_candidates(csv_candidate, resume_candidate, config):
     for skill in resume_candidate.get("skills", []):
         skill_sources.setdefault(skill, []).append("resume")
     provenance["skills"] = skill_sources
+    
     if config["include_provenance"]:
         merged.provenance = provenance
     # --------------------------

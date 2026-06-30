@@ -10,7 +10,9 @@
     ],
     "normalize_phone": true,
     "normalize_email": true,
+    "normalize_location": true,
+    "normalize_skills": true,
     "include_confidence": true,
-    "include_provenance": true,
-    "on_missing": null
+    "include_provenance": false,
+    "on_missing": "ignore"
 }

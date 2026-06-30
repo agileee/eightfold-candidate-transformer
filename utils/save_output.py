@@ -3,10 +3,7 @@ from utils.field_selector import select_fields
 
 def save_candidate(candidate, config):
     candidate_dict = candidate.model_dump()
-    candidate_dict = select_fields(
-        candidate_dict,
-        config
-    )
+    candidate_dict = select_fields(candidate_dict,config)
     with open(
         "output/candidate.json",
         "w",

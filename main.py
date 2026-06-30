@@ -4,8 +4,9 @@ from parser.csv_parser import parse_csv
 from parser.resume_parser import parse_resume
 from normalizer.candidate_normalizer import normalize_candidate
 from merger.candidate_merger import merge_candidates
-from utils.save_output import save_candidate
 from validator.schema_validator import validate_candidate
+from utils.save_output import save_candidate
+
 
 def load_config():
     with open("config/config.json") as f:
@@ -20,8 +21,7 @@ def main():
     candidate = merge_candidates(csv_candidate, resume_candidate, config)
     
     print("\nMerged Candidate")
-
-    errors = validate_candidate(candidate)
+    errors = validate_candidate(candidate,config)
     if errors:
         print("\nValidation Errors")
         for error in errors:

@@ -1,15 +1,15 @@
-John A. Smith
+John Smith
 
 Software Engineer
 
-Email: john.smith@gmail.com
+Email: johnsmith@gmail.com
 
 Phone: +91 9876543210
 
-Location: Bengaluru
+Location: bengaluru
 
 Skills:
-Python
-FastAPI
-Docker
-Git
+python
+fastapi
+docker
+git
